@@ -39,13 +39,15 @@ $base_url = "http://localhost/mini-soccer-app";
         .text-birutua { color: var(--biru-tua); }
         
         /* Hero Section untuk Landing Page */
-        .hero-section {
-            background: linear-gradient(rgba(13, 27, 42, 0.8), rgba(13, 27, 42, 0.8)), url('https://images.unsplash.com/photo-1518605368461-1e1252220a6c?q=80&w=2070') no-repeat center center;
-            background-size: cover;
-            color: var(--putih);
-            padding: 120px 0;
-            text-align: center;
-        }
+      .hero-section {
+    background: linear-gradient(rgba(13, 27, 42, 0.75), rgba(13, 27, 42, 0.75)), 
+                url('<?= $base_url ?>/assets/images/lapangan/bg_lapangan.png') no-repeat center center;
+    background-size: cover;
+    color: var(--putih);
+    padding: 160px 0;
+    text-align: center;
+
+}
     </style>
 </head>
 <body>
