@@ -1,0 +1,41 @@
+/* Skema Warna Custom */
+:root {
+    --hijau-utama: #198754; /* Hijau Bootstrap (Success) */
+    --biru-tua: #0d1b2a;    /* Biru sangat gelap */
+    --putih: #ffffff;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Custom Navbar */
+.navbar-custom { background-color: var(--biru-tua); }
+.navbar-custom .navbar-brand, 
+.navbar-custom .nav-link { color: var(--putih); }
+.navbar-custom .nav-link:hover { color: var(--hijau-utama); transition: 0.3s; }
+
+/* Custom Buttons & Backgrounds */
+.btn-hijau { background-color: var(--hijau-utama); color: var(--putih); border: none; transition: 0.3s; }
+.btn-hijau:hover { background-color: #146c43; color: var(--putih); }
+.text-hijau { color: var(--hijau-utama); }
+.text-birutua { color: var(--biru-tua); }
+.bg-hijau { background-color: var(--hijau-utama); }
+
+/* Hero Section untuk Landing Page */
+.hero-section {
+    background: linear-gradient(rgba(13, 27, 42, 0.75), rgba(13, 27, 42, 0.75)), 
+                url('../images/lapangan/bg_lapangan.png') no-repeat center center;
+    background-size: cover;
+    color: var(--putih);
+    padding: 160px 0;
+    text-align: center;
+}
+
+/* Card Hover Effect */
+.card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
