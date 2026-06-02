@@ -1,5 +1,5 @@
 <?php 
-// Memanggil header
+require_once 'config/database.php'; // Tambahkan ini agar bisa memanggil data berita
 include 'includes/header.php'; 
 ?>
 
@@ -33,9 +33,9 @@ include 'includes/header.php';
         <p class="lead mb-5 mx-auto animate-hero delay-1" style="max-width: 600px;">Fasilitas lapangan sintetik premium dengan pencahayaan LED. Cek ketersediaan jadwal secara real-time dan booking sekarang juga!</p>
         <div class="animate-hero delay-2">
             <?php if(!isset($_SESSION['id_user'])): ?>
-                <a href="auth/register.php" class="btn btn-hijau btn-lg px-5 py-3 rounded-pill shadow">Mulai Booking Lapangan</a>
+                <a href="auth/register.php" class="btn btn-hero-glow btn-lg px-5 py-3 rounded-pill">Mulai Booking Lapangan</a>
             <?php else: ?>
-                <a href="penyewa/index.php" class="btn btn-hijau btn-lg px-5 py-3 rounded-pill shadow">Lihat Jadwal Hari Ini</a>
+                <a href="penyewa/index.php" class="btn btn-hero-glow btn-lg px-5 py-3 rounded-pill">Lihat Jadwal Hari Ini</a>
             <?php endif; ?>
         </div>
     </div>
@@ -110,58 +110,51 @@ include 'includes/header.php';
         </div>
 
         <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <a href="berita_detail.php?id=1" class="text-decoration-none">
-                    <div class="card news-card h-100">
-                        <div class="news-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1518605368461-1e1e38ce7139?q=80&w=600&auto=format&fit=crop" alt="Promo">
-                            <span class="news-badge badge-promo">PROMO</span>
-                        </div>
-                        <div class="card-body p-4">
-                            <div class="news-date">15 Februari 2026</div>
-                            <h4 class="news-title">Grand Opening Promo!</h4>
-                            <p class="news-text mb-0">Dapatkan diskon 30% untuk booking pertama Anda! Gunakan kode GRAND30 saat melakukan pemesanan.</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
+            <?php
+            // Memanggil 3 berita terbaru dari database
+            $stmt_news = $conn->query("SELECT * FROM berita ORDER BY id DESC LIMIT 3");
+            $news_list = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
             
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
-                <a href="berita_detail.php?id=2" class="text-decoration-none">
-                    <div class="card news-card h-100">
-                        <div class="news-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=600&auto=format&fit=crop" alt="Update">
-                            <span class="news-badge badge-update">UPDATE</span>
+            if (count($news_list) > 0): 
+                $delay = 100;
+                foreach ($news_list as $news):
+                    // Menentukan warna badge berdasarkan kategori
+                    $badge_class = '';
+                    if ($news['kategori'] == 'Promo') $badge_class = 'badge-promo';
+                    elseif ($news['kategori'] == 'Update') $badge_class = 'badge-update';
+                    else $badge_class = 'badge-event';
+            ?>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="<?= $delay ?>">
+                    <a href="berita_detail.php?id=<?= $news['id'] ?>" class="text-decoration-none">
+                        <div class="card news-card h-100">
+                            <div class="news-img-wrapper">
+                                <img src="<?= $base_url ?>/Assets/images/berita/<?= htmlspecialchars($news['gambar']) ?>" alt="<?= htmlspecialchars($news['judul']) ?>">
+                                <span class="news-badge <?= $badge_class ?>"><?= strtoupper($news['kategori']) ?></span>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="news-date"><?= date('d F Y', strtotime($news['tanggal'])) ?></div>
+                                <h4 class="news-title"><?= htmlspecialchars($news['judul']) ?></h4>
+                                <p class="news-text mb-0"><?= substr(htmlspecialchars($news['konten']), 0, 100) ?>...</p>
+                            </div>
                         </div>
-                        <div class="card-body p-4">
-                            <div class="news-date">12 Februari 2026</div>
-                            <h4 class="news-title">Jadwal Baru Tersedia</h4>
-                            <p class="news-text mb-0">Kami kini buka hingga pukul 23:00! Lebih banyak waktu untuk bermain sepak bola bersama tim favorit Anda.</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
-                <a href="berita_detail.php?id=3" class="text-decoration-none">
-                    <div class="card news-card h-100">
-                        <div class="news-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1511886929837-354d827aae26?q=80&w=600&auto=format&fit=crop" alt="Event">
-                            <span class="news-badge badge-event">EVENT</span>
-                        </div>
-                        <div class="card-body p-4">
-                            <div class="news-date">10 Februari 2026</div>
-                            <h4 class="news-title">Turnamen Futsal Bulanan</h4>
-                            <p class="news-text mb-0">Daftarkan tim Anda untuk turnamen mini soccer bulanan kami! Hadiah jutaan rupiah menanti sang juara.</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
+                    </a>
+                </div>
+            <?php 
+                $delay += 150;
+                endforeach; 
+            else: 
+            ?>
+                <div class="col-12 text-center py-5">
+                    <h4 class="text-white opacity-75"><i class="fas fa-newspaper mb-3 d-block fs-1"></i>Belum ada berita terbaru saat ini.</h4>
+                </div>
+            <?php endif; ?>
         </div>
 
+        <?php if (count($news_list) > 0): ?>
         <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="500">
             <button class="btn btn-load-more shadow">LOAD MORE</button>
         </div>
+        <?php endif; ?>
     </div>
 </div>
 

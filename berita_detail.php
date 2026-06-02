@@ -1,123 +1,181 @@
 <?php
-include 'includes/header.php';
+session_start();
+require_once 'config/database.php';
 
-// Ambil ID dari URL, default ke 1 jika tidak ada
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 1;
+// Ambil ID berita dari URL
+$id_berita = isset($_GET['id']) ? $_GET['id'] : 0;
 
-// Simulasi Database (Nanti bisa diganti dengan query PDO SQL ke tabel 'berita')
-$database_berita = [
-    1 => [
-        'kategori' => 'PROMO',
-        'warna_badge' => 'badge-promo', // Sesuai class CSS
-        'tanggal' => '15 Februari 2026',
-        'judul' => 'Grand Opening Promo!',
-        'gambar' => 'https://images.unsplash.com/photo-1518605368461-1e1e38ce7139?q=80&w=1200&auto=format&fit=crop',
-        'konten' => '
-            <p>Halo sobat Green Mini Soccer! Untuk merayakan pembukaan lapangan baru kami, kami memberikan promo spesial berupa diskon 30% untuk semua pelanggan yang melakukan <em>booking</em> lapangan pada bulan ini.</p>
-            <p><strong>Syarat & Ketentuan:</strong></p>
-            <ul>
-                <li>Berlaku untuk semua jam operasional (Siang & Malam).</li>
-                <li>Gunakan kode promo <strong>GRAND30</strong> saat melakukan pembayaran di kasir atau via WhatsApp.</li>
-                <li>Promo ini hanya berlaku untuk satu kali pemesanan per akun/tim.</li>
-                <li>Promo tidak dapat digabungkan dengan promo lainnya.</li>
-            </ul>
-            <p>Tunggu apa lagi? Segera cek jadwal kosong di website kami dan amankan slot bermain untuk tim kesayanganmu!</p>
-        '
-    ],
-    2 => [
-        'kategori' => 'UPDATE',
-        'warna_badge' => 'badge-update',
-        'tanggal' => '12 Februari 2026',
-        'judul' => 'Jadwal Baru Tersedia Hingga Malam',
-        'gambar' => 'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?q=80&w=1200&auto=format&fit=crop',
-        'konten' => '
-            <p>Mendengarkan tingginya antusiasme dari para pemain yang sering kehabisan jam bermain di sore hari, Green Mini Soccer kini resmi memperpanjang jam operasional!</p>
-            <p>Mulai minggu ini, kami buka mulai pukul <strong>06:00 WIB pagi hingga pukul 23:00 WIB malam</strong> setiap harinya. Kami juga telah mengupgrade sistem pencahayaan (LED floodlights) di sekeliling lapangan dengan standar internasional untuk memastikan kenyamanan dan visibilitas bola yang maksimal di malam hari.</p>
-            <p>Bermain di malam hari kini lebih adem, nyaman, dan tentunya tetap terang benderang. Yuk jadwalkan tanding malam ini!</p>
-        '
-    ],
-    3 => [
-        'kategori' => 'EVENT',
-        'warna_badge' => 'badge-event',
-        'tanggal' => '10 Februari 2026',
-        'judul' => 'Turnamen Futsal Bulanan',
-        'gambar' => 'https://images.unsplash.com/photo-1511886929837-354d827aae26?q=80&w=1200&auto=format&fit=crop',
-        'konten' => '
-            <p>Siapkan tim terbaikmu! Green Mini Soccer akan mengadakan turnamen mini soccer amatir bulanan untuk mencari tim terkuat di kota ini.</p>
-            <p><strong>Detail Acara:</strong></p>
-            <ul>
-                <li><strong>Waktu Pelaksanaan:</strong> Setiap hari Minggu di minggu terakhir setiap bulannya.</li>
-                <li><strong>Sistem Pertandingan:</strong> Gugur (Knockout phase).</li>
-                <li><strong>Biaya Pendaftaran:</strong> Rp 200.000 / Tim.</li>
-            </ul>
-            <p>Kami telah menyiapkan hadiah berupa piala bergilir, sertifikat, dan uang pembinaan jutaan rupiah untuk Juara 1, Juara 2, dan Juara 3. Untuk pendaftaran, silakan hubungi admin kami melalui menu "Our Contact".</p>
-            <p>Buktikan bahwa timmu adalah yang terbaik!</p>
-        '
-    ]
-];
+// Cari data berita di database berdasarkan ID
+$stmt = $conn->prepare("SELECT * FROM berita WHERE id = ?");
+$stmt->execute([$id_berita]);
+$berita = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Cek apakah ID ada di database, jika tidak tampilkan berita ke-1
-$berita = isset($database_berita[$id]) ? $database_berita[$id] : $database_berita[1];
+// Jika berita tidak ditemukan, kembalikan ke Home
+if (!$berita) {
+    header("Location: index.php");
+    exit;
+}
+
+// Memanggil header
+include 'includes/header.php'; 
 ?>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-    /* Styling khusus halaman baca berita */
-    .article-header-img {
-        width: 100%;
-        height: 400px;
-        object-fit: cover;
-        border-radius: 16px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    /* 1. Modifikasi Background Halaman Khusus Detail Berita */
+    body {
+        /* Memadukan warna hijau dengan gambar lapangan sebagai watermark (seperti di referensi) */
+        background: #198754 url('<?= $base_url ?>/Assets/images/lapangan/bg_lapangan.png') no-repeat center center fixed !important;
+        background-size: cover !important;
+        background-blend-mode: multiply !important; /* Membuat gambar menyatu dengan warna hijau */
     }
-    .article-content {
-        font-size: 1.1rem;
-        line-height: 1.8;
-        color: #4b5563;
+
+    /* Memaksa navbar agar transparan dan menyatu dengan background hijau */
+    .navbar-custom {
+        background-color: transparent !important;
+        box-shadow: none !important;
     }
-    .article-content p {
-        margin-bottom: 20px;
+
+    /* 2. Container Pembungkus */
+    .detail-container {
+        margin-top: 40px; 
+        margin-bottom: 80px;
     }
-    .article-content ul {
-        margin-bottom: 25px;
+
+    /* 3. Tombol Kembali (Kembali ke Home) */
+    .btn-kembali {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 8px;
+        padding: 8px 24px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
     }
-    .article-content li {
+    .btn-kembali:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        color: #ffffff;
+        transform: translateX(-5px); /* Animasi geser ke kiri sedikit */
+    }
+
+    /* 4. Kartu Artikel Putih */
+    .article-card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+
+    /* 5. Header Artikel (Kategori, Judul, Tanggal) */
+    .article-header {
+        padding: 50px 40px 30px;
+        text-align: center;
+    }
+
+    .badge-kategori {
+        padding: 8px 24px;
+        border-radius: 50px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+        display: inline-block;
+    }
+
+    .article-title {
+        font-weight: 800;
+        color: #0d1b2a;
+        font-size: 2.8rem;
+        line-height: 1.2;
         margin-bottom: 10px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .article-date {
+        color: #9ca3af;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    /* 6. Gambar Membentang (Full-width inside card) */
+    .article-hero-img {
+        width: 100%;
+        max-height: 450px;
+        object-fit: cover;
+        border-top: 1px solid #f3f4f6;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* 7. Konten Teks */
+    .article-body {
+        padding: 50px 60px;
+        color: #4b5563;
+        font-size: 1.15rem;
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    /* Opsional: Membuat baris pertama tebal jika teksnya pendek seperti di gambar */
+    .article-body p:first-child {
+        font-weight: 500;
+        color: #374151;
+    }
+
+    /* Responsif untuk HP */
+    @media (max-width: 768px) {
+        .article-title { font-size: 2rem; }
+        .article-header { padding: 30px 20px 20px; }
+        .article-body { padding: 30px 20px; }
     }
 </style>
 
-<div class="container py-5 my-4">
+<div class="container detail-container">
+    
+    <div class="mb-4" data-aos="fade-right">
+        <a href="<?= $base_url ?>/index.php#sectionBerita" class="btn-kembali shadow-sm">
+            <i class="fas fa-arrow-left me-2"></i> Kembali
+        </a>
+    </div>
+
     <div class="row justify-content-center">
-        <div class="col-lg-8">
-            
-            <a href="index.php" class="btn btn-outline-secondary mb-4 rounded-pill px-4 fw-bold shadow-sm">
-                ← Kembali ke Beranda
-            </a>
+        <div class="col-lg-10">
+            <div class="article-card" data-aos="fade-up" data-aos-delay="100">
+                
+                <div class="article-header">
+                    <?php
+                        // Menentukan warna badge sesuai kategori
+                        $badge_class = '';
+                        if ($berita['kategori'] == 'Promo') $badge_class = 'bg-success';
+                        elseif ($berita['kategori'] == 'Update') $badge_class = 'bg-primary';
+                        else $badge_class = 'bg-warning text-dark';
+                    ?>
+                    <span class="badge <?= $badge_class ?> badge-kategori shadow-sm">
+                        <?= strtoupper(htmlspecialchars($berita['kategori'])) ?>
+                    </span>
+                    
+                    <h1 class="article-title"><?= htmlspecialchars($berita['judul']) ?></h1>
+                    <div class="article-date"><?= date('d F Y', strtotime($berita['tanggal'])) ?></div>
+                </div>
 
-            <div class="mb-4 text-center">
-                <span class="news-badge position-relative top-0 end-0 <?= $berita['warna_badge'] ?> px-3 py-1 mb-3 d-inline-block shadow-sm">
-                    <?= $berita['kategori'] ?>
-                </span>
-                <h1 class="fw-bold text-birutua display-5 mb-3"><?= $berita['judul'] ?></h1>
-                <p class="text-muted fw-medium"><i class="bi bi-calendar3"></i> Dipublikasikan pada: <?= $berita['tanggal'] ?></p>
-            </div>
+                <img src="<?= $base_url ?>/Assets/images/berita/<?= htmlspecialchars($berita['gambar']) ?>" alt="<?= htmlspecialchars($berita['judul']) ?>" class="article-hero-img">
 
-            <div class="mb-5" data-aos="zoom-in">
-                <img src="<?= $berita['gambar'] ?>" alt="<?= $berita['judul'] ?>" class="article-header-img">
-            </div>
+                <div class="article-body">
+                    <?php
+                        /* nl2br akan mengubah "enter" saat Anda mengetik di Admin menjadi paragraf (<br>) yang rapi */
+                        echo nl2br(htmlspecialchars($berita['konten']));
+                    ?>
+                </div>
 
-            <div class="article-content bg-white p-4 p-md-5 rounded-4 shadow-sm border border-light" data-aos="fade-up">
-                <?= $berita['konten'] ?>
             </div>
-            
-            <hr class="my-5">
-            
-            <div class="text-center">
-                <h4 class="fw-bold text-birutua mb-3">Tertarik bermain di Green Mini Soccer?</h4>
-                <a href="auth/login.php" class="btn btn-hijau btn-lg px-5 rounded-pill shadow">Booking Lapangan Sekarang</a>
-            </div>
-
         </div>
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php 
+// Memanggil footer
+include 'includes/footer.php'; 
+?>

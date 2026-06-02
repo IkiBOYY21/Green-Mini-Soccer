@@ -1,16 +1,28 @@
-/* Skema Warna Custom */
+/* Import Font Tegas & Rapat 'Anton' dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+/* =========================================
+   SKEMA WARNA & GLOBAL
+========================================== */
 :root {
     --hijau-utama: #198754;
     --biru-tua: #0d1b2a;
     --putih: #ffffff;
 }
 
-/* Custom Navbar */
-.navbar-custom { background-color: var(--biru-tua); }
-.navbar-custom .navbar-brand { color: var(--putih); transition: 0.3s; }
-.navbar-custom .navbar-brand:hover { color: var(--hijau-utama); }
+html {
+    scroll-behavior: smooth;
+}
 
-/* Custom Buttons (Dengan Efek Hover Interaktif) */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Custom Buttons General */
 .btn-hijau { 
     background-color: var(--hijau-utama); 
     color: var(--putih); 
@@ -27,7 +39,9 @@
 .text-birutua { color: var(--biru-tua); }
 .bg-hijau { background-color: var(--hijau-utama); }
 
-/* Hero Section */
+/* =========================================
+   GAYA HERO SECTION (TEKS HIGHLIGHT & TOMBOL GLOW)
+========================================== */
 .hero-section {
     background: linear-gradient(rgba(13, 27, 42, 0.75), rgba(13, 27, 42, 0.75)), 
                 url('../images/lapangan/bg_lapangan.png') no-repeat center center;
@@ -35,6 +49,43 @@
     color: var(--putih);
     padding: 160px 0;
     text-align: center;
+}
+
+/* Membuat Teks Lebih Menonjol (Highlight dengan Bayangan Pekat) */
+.hero-section h1 {
+    text-shadow: 3px 5px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Efek menyala khusus teks "Lebih Mudah & Cepat" */
+.hero-section .text-hijau {
+    color: #28a745 !important; /* Hijau lebih terang */
+    text-shadow: 0 0 15px rgba(40, 167, 69, 0.6), 2px 4px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Bayangan untuk teks paragraf deskripsi */
+.hero-section .lead {
+    text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.9);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Efek Tombol Menyala (Glow) di Hero Section */
+.btn-hero-glow {
+    background-color: var(--hijau-utama);
+    color: var(--putih) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    /* Cahaya memancar keluar & pantulan cahaya di dalam tombol */
+    box-shadow: 0 0 20px rgba(25, 135, 84, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.2) !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Reaksi cahaya tombol saat disentuh kursor */
+.btn-hero-glow:hover {
+    background-color: #20c997; /* Berubah jadi hijau tosca terang */
+    border-color: #ffffff;
+    /* Cahaya meledak lebih terang */
+    box-shadow: 0 0 35px rgba(32, 201, 151, 0.9), inset 0 0 15px rgba(255, 255, 255, 0.5) !important;
+    transform: translateY(-4px) scale(1.05); /* Efek melayang dan membesar */
 }
 
 /* Card General Hover */
@@ -66,12 +117,22 @@
     flex: 1; 
 }
 
+/* KOTAK PUTIH KACA & EFEK GLOW CAHAYA */
 .glass-card {
     background: rgba(255, 255, 255, 0.9) !important;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.5) !important;
     animation: slideUpFade 0.7s ease-out forwards;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Efek Glow Cahaya Putih saat kursor masuk (Sesuai referensi gambar) */
+.glass-card:hover {
+    transform: scale(1.02); /* Sedikit membesar */
+    border-color: rgba(255, 255, 255, 0.9) !important;
+    /* Memberikan efek pancaran cahaya keluar (glow) dan sedikit di dalam (inset) */
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.7), inset 0 0 15px rgba(255, 255, 255, 0.4) !important;
 }
 
 .form-control-modern {
@@ -89,11 +150,6 @@
     transform: scale(1.02);
 }
 
-@keyframes slideUpFade {
-    0% { opacity: 0; transform: translateY(40px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
 /* -----------------------------------------------------
    ANIMASI BERANDA (HERO TEXT)
 ------------------------------------------------------ */
@@ -104,31 +160,94 @@
 .delay-1 { animation-delay: 0.3s; }
 .delay-2 { animation-delay: 0.6s; }
 
+@keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes fadeInUp {
     0% { opacity: 0; transform: translateY(40px); }
     100% { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================================
-   GAYA NAVBAR BARU (Pill, Outline & Glow)
+   GAYA FOOTER & NAVBAR TRANSPARAN
 ========================================== */
+
+/* Mengembalikan warna biru tua khusus untuk Footer */
+.navbar-custom {
+    background-color: var(--biru-tua) !important;
+}
+
+/* Membuat HANYA navbar transparan dan melayang (Khusus Header) */
+.nav-transparent {
+    background-color: transparent !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1030;
+    box-shadow: none !important;
+    border-bottom: none !important;
+    padding: 15px 0;
+}
+
+/* Mematikan garis bawah bawaan HTML pada link Navbar */
+.navbar-nav a {
+    text-decoration: none !important;
+}
+
+/* =========================================
+   DESAIN TOMBOL MENU (Pill, Outline, Glow)
+========================================== */
+
+/* Desain Menu Biasa (Home, Berita, Contact - Kapsul Transparan) */
 .nav-pill-outline {
+    display: inline-block;
+    color: #ffffff !important;
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 50px;
-    padding: 8px 20px !important;
-    margin: 0 6px;
-    color: var(--putih) !important;
-    transition: all 0.3s ease;
+    padding: 8px 22px !important;
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0 4px;
+    background-color: transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Efek menyala saat dihover pada menu biasa */
-.nav-pill-outline:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: var(--putih);
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+/* Efek saat kursor diarahkan ke tombol Outline (Menyala Putih Lembut) */
+.nav-pill-outline:hover,
+.nav-pill-outline:focus,
+.nav-pill-outline.active {
+    background-color: rgba(255, 255, 255, 0.15); 
+    border-color: #ffffff; 
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.7); /* Efek cahaya ditingkatkan */
+    transform: translateY(-2px); 
 }
 
+/* Desain Khusus Tombol Login (Hijau Transparan) */
+.nav-pill-solid, .nav-pill-login-green {
+    display: inline-block;
+    background-color: rgba(40, 167, 69, 0.25) !important; /* Warna hijau transparan */
+    color: #ffffff !important;
+    border: 1px solid #28a745; /* Garis tepi hijau */
+    border-radius: 50px;
+    padding: 8px 28px !important;
+    font-size: 15px;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: all 0.4s ease;
+}
+
+/* Efek Glow pada tombol Login saat disentuh (Menjadi Hijau Solid) */
+.nav-pill-solid:hover, .nav-pill-login-green:hover {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.8);
+    transform: translateY(-3px);
+}
+
+/* Icon Profile Circle (Jika tidak ada foto) */
 .nav-icon-circle {
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 50%;
@@ -140,40 +259,14 @@
     margin: 0 6px;
     color: var(--putih) !important;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Efek menyala pada icon profile */
 .nav-icon-circle:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: var(--putih);
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-}
-
-.nav-pill-solid {
-    background-color: var(--putih) !important;
-    color: var(--biru-tua) !important;
-    border-radius: 50px;
-    padding: 8px 32px !important;
-    font-weight: 700;
-    transition: all 0.3s ease;
-}
-
-/* Efek menyala terang pada tombol Login */
-.nav-pill-solid:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
-    background-color: #fdfdfd !important;
-}
-
-/* Efek menyala merah pada tombol Logout */
-.btn-danger-glow {
-    border-radius: 50px;
-    transition: all 0.3s ease;
-}
-.btn-danger-glow:hover {
-    box-shadow: 0 0 18px rgba(220, 53, 69, 0.8);
-    transform: translateY(-2px);
+    background-color: rgba(40, 167, 69, 0.15);
+    border-color: #28a745;
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.6), inset 0 0 8px rgba(40, 167, 69, 0.3);
+    transform: translateY(-3px);
 }
 
 /* =========================================
@@ -186,12 +279,12 @@
     border-radius: 50%;
 }
 
-/* Menghilangkan panah bawaan bootstrap pada ikon circle */
-.nav-icon-circle.dropdown-toggle::after {
-    display: none;
+/* Menghilangkan panah bawaan bootstrap pada ikon dropdown */
+.nav-icon-circle.dropdown-toggle::after,
+.dropdown-toggle::after {
+    display: none !important;
 }
 
-/* Styling Dropdown Menu */
 .dropdown-menu {
     border-radius: 12px;
     overflow: hidden;
@@ -204,14 +297,17 @@
 .dropdown-item:hover {
     background-color: rgba(25, 135, 84, 0.1);
     color: var(--hijau-utama) !important;
-    transform: translateX(5px); /* Efek teks bergeser saat dihover */
+    transform: translateX(5px);
 }
 
 /* =========================================
    GAYA SECTION BERITA (WHAT'S NEW)
 ========================================== */
+#sectionBerita {
+    scroll-margin-top: 100px; 
+}
+
 .news-section {
-    /* Background hijau dengan tekstur dari gambar lapangan */
     background: linear-gradient(rgba(34, 139, 87, 0.92), rgba(34, 139, 87, 0.95)), 
                 url('../images/lapangan/bg_lapangan.png') no-repeat center center;
     background-size: cover;
@@ -246,7 +342,7 @@
 }
 
 .news-card:hover .news-img-wrapper img {
-    transform: scale(1.1); /* Efek zoom in pada gambar saat dihover */
+    transform: scale(1.1);
 }
 
 .news-badge {
@@ -264,10 +360,9 @@
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-/* Warna badge persis seperti digambar */
-.badge-promo { background-color: #20c997; } /* Tosca/Teal */
-.badge-update { background-color: #3b82f6; } /* Biru */
-.badge-event { background-color: #f97316; } /* Oranye */
+.badge-promo { background-color: #20c997; }
+.badge-update { background-color: #3b82f6; }
+.badge-event { background-color: #f97316; }
 
 .news-date {
     font-size: 0.85rem;
@@ -289,7 +384,7 @@
 }
 
 .btn-load-more {
-    background-color: #4ade80; /* Hijau terang */
+    background-color: #4ade80;
     color: white;
     border: none;
     padding: 12px 40px;
@@ -307,30 +402,9 @@
 }
 
 /* =========================================
-   EFEK SCROLL HALUS (SMOOTH SCROLLING)
-========================================== */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Jarak agar section tidak tertutup navbar saat discroll */
-#sectionBerita {
-    scroll-margin-top: 100px; 
-}
-
-body {
-    background-color: #f8f9fa;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-/* =========================================
    GAYA SECTION OUR CONTACT (GLASSMORPHISM)
 ========================================== */
 .contact-section {
-    /* Menggunakan background lapangan yang sama agar menyatu */
     background: linear-gradient(rgba(34, 139, 87, 0.85), rgba(34, 139, 87, 0.95)), 
                 url('../images/lapangan/bg_lapangan.png') no-repeat center center;
     background-size: cover;
@@ -338,18 +412,16 @@ body {
     padding: 100px 0;
 }
 
-/* Kotak Kaca Utama */
 .glass-container {
-    background: rgba(255, 255, 255, 0.1); /* Putih sangat transparan */
-    backdrop-filter: blur(15px); /* Efek blur/kaca */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.3); /* Border tipis bercahaya */
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* Bayangan lembut */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
     overflow: hidden;
 }
 
-/* Kotak Info di Sebelah Kiri */
 .info-box-wrapper {
     margin-bottom: 25px;
 }
@@ -382,7 +454,6 @@ body {
     transform: translateX(5px);
 }
 
-/* Wrapper Maps di Sebelah Kanan */
 .map-wrapper {
     border-radius: 16px;
     overflow: hidden;
@@ -397,4 +468,58 @@ body {
     height: 100%;
     min-height: 450px;
     border: 0;
+}
+
+/* =========================================
+   DESAIN LOGO/BRAND (FONT ANTON & SHADOW)
+========================================== */
+.navbar-brand {
+    font-family: 'Anton', sans-serif !important; 
+    font-size: 1.8rem !important; 
+    font-weight: 400 !important; 
+    text-transform: uppercase !important; 
+    letter-spacing: 1.5px; 
+    text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.5); 
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.04);
+    text-shadow: 0 0 15px rgba(40, 167, 69, 0.8), 2px 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-brand span {
+    text-shadow: 2px 3px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   TOMBOL LOGIN GOOGLE CUSTOM
+========================================== */
+.btn-google-custom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #3c4043 !important;
+    border: 1px solid #dadce0;
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.btn-google-custom:hover {
+    background-color: #f8f9fa;
+    border-color: #d2e3fc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+
+.google-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
 }
