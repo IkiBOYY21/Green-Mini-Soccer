@@ -1,0 +1,400 @@
+/* Skema Warna Custom */
+:root {
+    --hijau-utama: #198754;
+    --biru-tua: #0d1b2a;
+    --putih: #ffffff;
+}
+
+/* Custom Navbar */
+.navbar-custom { background-color: var(--biru-tua); }
+.navbar-custom .navbar-brand { color: var(--putih); transition: 0.3s; }
+.navbar-custom .navbar-brand:hover { color: var(--hijau-utama); }
+
+/* Custom Buttons (Dengan Efek Hover Interaktif) */
+.btn-hijau { 
+    background-color: var(--hijau-utama); 
+    color: var(--putih); 
+    border: none; 
+    transition: all 0.3s ease; 
+}
+.btn-hijau:hover { 
+    background-color: #146c43; 
+    color: var(--putih); 
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+}
+.text-hijau { color: var(--hijau-utama); }
+.text-birutua { color: var(--biru-tua); }
+.bg-hijau { background-color: var(--hijau-utama); }
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(13, 27, 42, 0.75), rgba(13, 27, 42, 0.75)), 
+                url('../images/lapangan/bg_lapangan.png') no-repeat center center;
+    background-size: cover;
+    color: var(--putih);
+    padding: 160px 0;
+    text-align: center;
+}
+
+/* Card General Hover */
+.card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+
+/* -----------------------------------------------------
+   GAYA KHUSUS HALAMAN AUTH (LOGIN & REGISTER MODERN)
+------------------------------------------------------ */
+.login-bg {
+    background: linear-gradient(rgba(13, 27, 42, 0.5), rgba(13, 27, 42, 0.5)), 
+                url('../images/lapangan/bg_lapangan2.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    width: 100%;
+    display: flex;
+    align-items: center; 
+    flex: 1; 
+}
+
+.register-bg {
+    background: linear-gradient(rgba(13, 27, 42, 0.5), rgba(13, 27, 42, 0.5)), 
+                url('../images/lapangan/bg_lapangan3.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    width: 100%;
+    display: flex;
+    align-items: center; 
+    flex: 1; 
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    animation: slideUpFade 0.7s ease-out forwards;
+}
+
+.form-control-modern {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.form-control-modern:focus {
+    background-color: #ffffff;
+    border-color: var(--hijau-utama);
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+    transform: scale(1.02);
+}
+
+@keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------------------------------
+   ANIMASI BERANDA (HERO TEXT)
+------------------------------------------------------ */
+.animate-hero {
+    opacity: 0; 
+    animation: fadeInUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.delay-1 { animation-delay: 0.3s; }
+.delay-2 { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   GAYA NAVBAR BARU (Pill, Outline & Glow)
+========================================== */
+.nav-pill-outline {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50px;
+    padding: 8px 20px !important;
+    margin: 0 6px;
+    color: var(--putih) !important;
+    transition: all 0.3s ease;
+}
+
+/* Efek menyala saat dihover pada menu biasa */
+.nav-pill-outline:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--putih);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+.nav-icon-circle {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 6px;
+    color: var(--putih) !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Efek menyala pada icon profile */
+.nav-icon-circle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--putih);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.nav-pill-solid {
+    background-color: var(--putih) !important;
+    color: var(--biru-tua) !important;
+    border-radius: 50px;
+    padding: 8px 32px !important;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+/* Efek menyala terang pada tombol Login */
+.nav-pill-solid:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+    background-color: #fdfdfd !important;
+}
+
+/* Efek menyala merah pada tombol Logout */
+.btn-danger-glow {
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+.btn-danger-glow:hover {
+    box-shadow: 0 0 18px rgba(220, 53, 69, 0.8);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   GAYA PROFIL & DROPDOWN MENU
+========================================== */
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Menghilangkan panah bawaan bootstrap pada ikon circle */
+.nav-icon-circle.dropdown-toggle::after {
+    display: none;
+}
+
+/* Styling Dropdown Menu */
+.dropdown-menu {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.dropdown-item {
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(25, 135, 84, 0.1);
+    color: var(--hijau-utama) !important;
+    transform: translateX(5px); /* Efek teks bergeser saat dihover */
+}
+
+/* =========================================
+   GAYA SECTION BERITA (WHAT'S NEW)
+========================================== */
+.news-section {
+    /* Background hijau dengan tekstur dari gambar lapangan */
+    background: linear-gradient(rgba(34, 139, 87, 0.92), rgba(34, 139, 87, 0.95)), 
+                url('../images/lapangan/bg_lapangan.png') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 100px 0;
+}
+
+.news-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--putih);
+}
+
+.news-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3) !important;
+}
+
+.news-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.news-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-img-wrapper img {
+    transform: scale(1.1); /* Efek zoom in pada gambar saat dihover */
+}
+
+.news-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 2;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Warna badge persis seperti digambar */
+.badge-promo { background-color: #20c997; } /* Tosca/Teal */
+.badge-update { background-color: #3b82f6; } /* Biru */
+.badge-event { background-color: #f97316; } /* Oranye */
+
+.news-date {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.news-title {
+    font-weight: 800;
+    color: var(--biru-tua);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.news-text {
+    font-size: 0.95rem;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.btn-load-more {
+    background-color: #4ade80; /* Hijau terang */
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    border-radius: 50px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-load-more:hover {
+    background-color: #22c55e;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4);
+}
+
+/* =========================================
+   EFEK SCROLL HALUS (SMOOTH SCROLLING)
+========================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Jarak agar section tidak tertutup navbar saat discroll */
+#sectionBerita {
+    scroll-margin-top: 100px; 
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   GAYA SECTION OUR CONTACT (GLASSMORPHISM)
+========================================== */
+.contact-section {
+    /* Menggunakan background lapangan yang sama agar menyatu */
+    background: linear-gradient(rgba(34, 139, 87, 0.85), rgba(34, 139, 87, 0.95)), 
+                url('../images/lapangan/bg_lapangan.png') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 100px 0;
+}
+
+/* Kotak Kaca Utama */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1); /* Putih sangat transparan */
+    backdrop-filter: blur(15px); /* Efek blur/kaca */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Border tipis bercahaya */
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* Bayangan lembut */
+    overflow: hidden;
+}
+
+/* Kotak Info di Sebelah Kiri */
+.info-box-wrapper {
+    margin-bottom: 25px;
+}
+
+.info-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--putih);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 18px;
+    color: var(--putih);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-box:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateX(5px);
+}
+
+/* Wrapper Maps di Sebelah Kanan */
+.map-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 450px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    border: 0;
+}
