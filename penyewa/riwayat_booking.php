@@ -8,14 +8,20 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] !== 'penyewa') {
 require_once '../config/database.php';
 $id_user = $_SESSION['id_user'];
 
-// PERBAIKAN SQL: Menambahkan alias 'b.status_booking' agar terbaca jelas
+// JURUS PAMUNGKAS: Memotong buntut -1 dan -2 lalu menggabungkannya secara paksa
 $stmt = $conn->prepare("
-    SELECT b.id_booking, b.kode_booking, b.total_harga, b.status_booking, 
-           j.tanggal, j.jam_mulai, j.jam_selesai
+    SELECT 
+        SUBSTRING_INDEX(b.kode_booking, '-', 2) as kode_gabungan, 
+        SUM(b.total_harga) as total_harga, 
+        MAX(b.status_booking) as status_booking, 
+        MAX(j.tanggal) as tanggal, 
+        MIN(j.jam_mulai) as jam_mulai, 
+        MAX(j.jam_selesai) as jam_selesai
     FROM booking b
     JOIN jadwal j ON b.id_jadwal = j.id_jadwal
     WHERE b.id_user = ?
-    ORDER BY j.tanggal DESC, j.jam_mulai DESC
+    GROUP BY SUBSTRING_INDEX(b.kode_booking, '-', 2)
+    ORDER BY MAX(j.tanggal) DESC, MIN(j.jam_mulai) DESC
 ");
 $stmt->execute([$id_user]);
 $riwayat = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -36,17 +42,16 @@ include '../includes/header.php';
                     <table class="table table-hover align-middle mb-0">
                         <thead class="bg-light text-muted">
                             <tr>
-                                <th class="px-4 py-3">Kode Booking</th>
-                                <th>Status (Debug)</th>
+                                <th class="px-4 py-3">Kode Booking & Waktu</th>
+                                <th>Total Tagihan</th>
+                                <th>Status</th>
                                 <th class="text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php foreach ($riwayat as $row): 
-                                // AMBIL DATA DARI KOLOM 'status_booking'
-                                $status = isset($row['status_booking']) ? trim($row['status_booking']) : 'TIDAK_ADA';
+                                $status = trim($row['status_booking']); 
                                 
-                                // LOGIKA BADGE
                                 if ($status == 'menunggu_pembayaran') {
                                     $badge = '<span class="badge bg-warning text-dark px-3 py-2 rounded-pill">Menunggu Pembayaran</span>';
                                 } elseif ($status == 'menunggu_verifikasi') {
@@ -56,16 +61,23 @@ include '../includes/header.php';
                                 } elseif ($status == 'dibatalkan') {
                                     $badge = '<span class="badge bg-danger px-3 py-2 rounded-pill">Dibatalkan</span>';
                                 } else {
-                                    // Tampilkan nilai asli jika tidak terdeteksi
-                                    $badge = '<span class="badge bg-secondary px-3 py-2 rounded-pill">'.($status ?: 'NULL/KOSONG').'</span>';
+                                    $badge = '<span class="badge bg-secondary px-3 py-2 rounded-pill">'.($status ? $status : 'Diproses').'</span>';
                                 }
                             ?>
                                 <tr>
-                                    <td class="px-4 py-3 fw-bold"><?= htmlspecialchars($row['kode_booking']) ?></td>
+                                    <td class="px-4 py-3">
+                                        <!-- Menampilkan kode gabungan tanpa -1 atau -2 -->
+                                        <div class="fw-bold text-dark"><?= htmlspecialchars($row['kode_gabungan']) ?></div>
+                                        <small class="text-muted">
+                                            📅 <?= date('d M Y', strtotime($row['tanggal'])) ?> | ⏱️ <?= substr($row['jam_mulai'], 0, 5) ?> - <?= substr($row['jam_selesai'], 0, 5) ?>
+                                        </small>
+                                    </td>
+                                    <td class="py-3 text-success fw-bold">Rp <?= number_format($row['total_harga'], 0, ',', '.') ?></td>
                                     <td class="py-3"><?= $badge ?></td>
                                     <td class="text-center">
                                         <?php if ($status == 'menunggu_pembayaran'): ?>
-                                            <a href="pembayaran.php?id=<?= $row['id_booking'] ?>" class="btn btn-sm btn-hijau rounded-pill">Bayar Sekarang</a>
+                                            <!-- Mengirim kode gabungan ke halaman pembayaran -->
+                                            <a href="pembayaran.php?kode=<?= $row['kode_gabungan'] ?>" class="btn btn-sm btn-hijau rounded-pill shadow-sm fw-bold">Bayar Sekarang</a>
                                         <?php else: ?>
                                             <span class="text-muted small">-</span>
                                         <?php endif; ?>
