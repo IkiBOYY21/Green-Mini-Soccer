@@ -163,7 +163,7 @@ $all_bookings = $stmt_all->fetchAll();
                             <th>Tanggal Transaksi</th>
                             <th>Total Tagihan</th>
                             <th>Status Transaksi</th>
-                            <th>Bukti</th>
+                            <th>Bukti / Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -210,7 +210,12 @@ $all_bookings = $stmt_all->fetchAll();
                                     <td>Rp <?= number_format($row['total_bayar'], 0, ',', '.') ?></td>
                                     <td><span class="badge <?= $badge_class ?> px-3 py-2"><?= $status_text ?></span></td>
                                     <td>
-                                        <?php if (!empty($row['bukti_bayar'])): ?>
+                                        <?php if ($row['status_booking'] == 'menunggu_pembayaran'): ?>
+                                            <form action="proses_batal.php" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin membatalkan booking ini? Jadwal akan kembali dikosongkan.');">
+                                                <input type="hidden" name="kode_booking" value="<?= htmlspecialchars($row['kode_gabungan']) ?>">
+                                                <button type="submit" name="batalkan" class="btn btn-danger btn-sm px-3 rounded-2 fw-bold shadow-sm">Batalkan</button>
+                                            </form>
+                                        <?php elseif (!empty($row['bukti_bayar'])): ?>
                                             <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalBukti<?= $modal_id_all ?>">Lihat Bukti</button>
                                         <?php else: ?>
                                             <span class="text-muted small">-</span>
